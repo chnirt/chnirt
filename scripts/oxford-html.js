@@ -33,12 +33,25 @@ function entryRow(titleHtml, date) {
   </div>`;
 }
 
+const DATE_RANGE_RE =
+  /[A-Za-z]{3}\s+\d{4}\s*[–-]\s*(?:Present|[A-Za-z]{3}\s+\d{4})/;
+
 function parseRoleDate(line) {
   const parts = line.split("·");
   if (parts.length < 2) return { role: line.trim(), date: "" };
   const date = parts[parts.length - 1].trim();
   const role = parts.slice(0, -1).join("·").trim();
   return { role: mdInline(role), date };
+}
+
+function splitTitleAndDate(line) {
+  const parts = line.split("·").map((p) => p.trim());
+  if (parts.length >= 2 && DATE_RANGE_RE.test(parts[parts.length - 1])) {
+    const date = parts[parts.length - 1];
+    const title = parts.slice(0, -1).join(" · ");
+    return { title: mdInline(title), date };
+  }
+  return { title: mdInline(line), date: "" };
 }
 
 function parseExperienceBlock(text) {
@@ -89,14 +102,14 @@ function parseExperienceBlock(text) {
     }
 
     if (/^\*\*[^*]+\*\*\s*·/.test(line)) {
-      const title = mdInline(line);
+      const { title, date } = splitTitleAndDate(line);
       i++;
       let links = "";
       if (i < lines.length && lines[i].includes("](")) {
         links = `<p class="entry__links">${mdInline(lines[i])}</p>`;
         i++;
       }
-      html += `<div class="entry entry--project">${entryRow(title, "")}${links}`;
+      html += `<div class="entry entry--project">${entryRow(title, date)}${links}`;
       if (i < lines.length && lines[i].startsWith("- ")) {
         html += "<ul class=\"ox-list\">";
         while (i < lines.length && lines[i].startsWith("- ")) {
@@ -141,8 +154,18 @@ function parseEducation(text) {
       const title = `${org}${subtitle ? ` — ${subtitle}` : ""}`;
       html += `<div class="entry">${entryRow(title, date)}`;
       while (i < lines.length && !lines[i].startsWith("**")) {
-        html += `<p class="entry__detail">${mdInline(lines[i])}</p>`;
-        i++;
+        const detail = lines[i];
+        if (detail.startsWith("- ")) {
+          html += '<ul class="ox-list ox-list--compact">';
+          while (i < lines.length && lines[i].startsWith("- ")) {
+            html += `<li>${mdInline(lines[i].slice(2))}</li>`;
+            i++;
+          }
+          html += "</ul>";
+        } else {
+          html += `<p class="entry__detail">${mdInline(detail)}</p>`;
+          i++;
+        }
       }
       html += "</div>";
       continue;
@@ -155,12 +178,27 @@ function parseEducation(text) {
 function parseSkills(text) {
   const lines = text.split("\n").filter((l) => l.trim() && l.trim() !== "---");
   let html = '<div class="ox-skills">';
-  for (const line of lines) {
-    const m = line.match(/^\*\*([^*]+):\*\*\s*(.+)$/);
-    if (m) {
-      html += `<p><strong>${escapeHtml(m[1])}:</strong> ${mdInline(m[2])}</p>`;
-    } else {
-      html += `<p>${mdInline(line)}</p>`;
+  const bullets = lines.every((l) => l.startsWith("- "));
+  if (bullets) {
+    html += '<ul class="ox-list ox-list--compact">';
+    for (const line of lines) {
+      const body = line.slice(2);
+      const m = body.match(/^\*\*([^*]+):\*\*\s*(.+)$/);
+      if (m) {
+        html += `<li><strong>${escapeHtml(m[1])}:</strong> ${mdInline(m[2])}</li>`;
+      } else {
+        html += `<li>${mdInline(body)}</li>`;
+      }
+    }
+    html += "</ul>";
+  } else {
+    for (const line of lines) {
+      const m = line.match(/^\*\*([^*]+):\*\*\s*(.+)$/);
+      if (m) {
+        html += `<p><strong>${escapeHtml(m[1])}:</strong> ${mdInline(m[2])}</p>`;
+      } else {
+        html += `<p>${mdInline(line)}</p>`;
+      }
     }
   }
   html += "</div>";
@@ -212,8 +250,23 @@ function buildOxfordResumeHtml(markdown) {
 
   if (summary) {
     body += sectionHeading("Summary");
-    const summaryParagraph = summary.split("\n").map((l) => l.trim()).filter(Boolean).join(" ");
-    body += `<p class="ox-paragraph">${mdInline(summaryParagraph)}</p></section>`;
+    const summaryLines = summary.split("\n").map((l) => l.trim()).filter(Boolean);
+  const bulletLines = summaryLines.filter((l) => l.startsWith("- "));
+  const otherLines = summaryLines.filter((l) => !l.startsWith("- "));
+    for (const line of otherLines) {
+      body += `<p class="ox-paragraph">${mdInline(line)}</p>`;
+    }
+    if (bulletLines.length) {
+      body += '<ul class="ox-list">';
+      for (const line of bulletLines) {
+        body += `<li>${mdInline(line.slice(2))}</li>`;
+      }
+      body += "</ul>";
+    }
+    if (!bulletLines.length && !otherLines.length) {
+      body += `<p class="ox-paragraph">${mdInline(summary)}</p>`;
+    }
+    body += "</section>";
   }
 
   if (skills) {
