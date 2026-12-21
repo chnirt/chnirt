@@ -85,7 +85,7 @@ function parseExperienceBlock(text) {
       }
       const title = `${org}${role ? ` — ${role}` : ""}`;
       html += `<div class="entry entry--employer">${entryRow(title, date)}`;
-      if (i < lines.length && lines[i].includes("](")) {
+      if (i < lines.length && lines[i].startsWith("[") && lines[i].includes("](")) {
         html += `<p class="entry__links">${mdInline(lines[i])}</p>`;
         i++;
       }
@@ -105,7 +105,7 @@ function parseExperienceBlock(text) {
       const { title, date } = splitTitleAndDate(line);
       i++;
       let links = "";
-      if (i < lines.length && lines[i].includes("](")) {
+      if (i < lines.length && lines[i].startsWith("[") && lines[i].includes("](")) {
         links = `<p class="entry__links">${mdInline(lines[i])}</p>`;
         i++;
       }
@@ -269,15 +269,22 @@ function buildOxfordResumeHtml(markdown) {
     body += "</section>";
   }
 
+  body += sectionHeading("Professional Experience");
+  body += parseExperienceBlock(experience);
+  body += "</section>";
+
+  const earlier = getSection(markdown, "Earlier Experience");
+  if (earlier) {
+    body += sectionHeading("Earlier Experience");
+    body += parseExperienceBlock(earlier);
+    body += "</section>";
+  }
+
   if (skills) {
     body += sectionHeading("Skills");
     body += parseSkills(skills);
     body += "</section>";
   }
-
-  body += sectionHeading("Relevant Experience");
-  body += parseExperienceBlock(experience);
-  body += "</section>";
 
   body += sectionHeading("Education");
   body += parseEducation(education);

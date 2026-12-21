@@ -45,7 +45,7 @@ function wrapPage(resumeInnerHtml, headline) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Chin Trịnh — Senior React Native Engineer · Full Stack JavaScript. Resume." />
+  <meta name="description" content="Chin Trịnh — Senior Mobile and Web Developer · React Native, React.js, TypeScript, fintech and payments." />
   <title>Chin Trịnh — Resume</title>
   <link rel="stylesheet" href="./css/oxford.css" />
 </head>
