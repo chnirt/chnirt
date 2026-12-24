@@ -45,7 +45,7 @@ function wrapPage(resumeInnerHtml, headline) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Chin Trịnh — Senior Mobile and Web Developer · React Native, React.js, TypeScript, fintech and payments." />
+  <meta name="description" content="Chin Trịnh — Senior React Native Engineer · Fintech and Open Banking · Open to remote roles worldwide." />
   <title>Chin Trịnh — Resume</title>
   <link rel="stylesheet" href="./css/oxford.css" />
 </head>
@@ -65,8 +65,8 @@ function wrapPage(resumeInnerHtml, headline) {
     <header class="resume-header">
       <h1>Chin Trịnh</h1>
       ${headline ? `<p class="resume-headline">${headline}</p>` : ""}
-      <p class="contact-line">+84 70 449 8756 · <a href="mailto:trinhchinchin@gmail.com">trinhchinchin@gmail.com</a></p>
-      <p class="contact-line">Ho Chi Minh City, Vietnam · <a href="https://github.com/chnirt">github.com/chnirt</a> · <a href="https://www.linkedin.com/in/chnirt">linkedin.com/in/chnirt</a></p>
+      <p class="contact-line">Open to remote roles worldwide · +84 70 449 8756 · <a href="mailto:trinhchinchin@gmail.com">trinhchinchin@gmail.com</a></p>
+      <p class="contact-line">Ho Chi Minh City, Vietnam (UTC+7) · <a href="https://github.com/chnirt">github.com/chnirt</a> · <a href="https://www.linkedin.com/in/chnirt">linkedin.com/in/chnirt</a></p>
     </header>
     <article class="resume-body">
       ${resumeInnerHtml}
@@ -83,8 +83,8 @@ function docxHtml(resumeInnerHtml, headline) {
 <body style="font-family: Times New Roman, serif; font-size: 11pt; color: #000;">
   <h1 style="text-align:center; font-size: 18pt; text-transform: uppercase; margin-bottom: 8px;">Chin Trịnh</h1>
   ${headline ? `<p style="text-align:center; margin: 0 0 8px; font-size: 11pt;">${headline}</p>` : ""}
-  <p style="text-align:center; margin: 4px 0;">+84 70 449 8756 · trinhchinchin@gmail.com</p>
-  <p style="text-align:center; margin: 4px 0 12px;">Ho Chi Minh City, Vietnam · github.com/chnirt · linkedin.com/in/chnirt</p>
+  <p style="text-align:center; margin: 4px 0;">Open to remote roles worldwide · +84 70 449 8756 · trinhchinchin@gmail.com</p>
+  <p style="text-align:center; margin: 4px 0 12px;">Ho Chi Minh City, Vietnam (UTC+7) · github.com/chnirt · linkedin.com/in/chnirt</p>
   <hr style="border: none; border-top: 1px solid #000; margin-bottom: 12px;" />
   ${resumeInnerHtml}
 </body>

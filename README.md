@@ -1,8 +1,8 @@
 # Chin Trịnh
 
-Senior Mobile and Web Developer · React Native · React.js · TypeScript
+Senior React Native Engineer · Fintech & Open Banking · React.js
 
-Ho Chi Minh City, Vietnam  
+Ho Chi Minh City, Vietnam (UTC+7) · Open to remote roles worldwide<br>
 [trinhchinchin@gmail.com](mailto:trinhchinchin@gmail.com) · [+84 70 449 8756](tel:+84704498756) · [github.com/chnirt](https://github.com/chnirt) · [linkedin.com/in/chnirt](https://www.linkedin.com/in/chnirt)
 
 **[Live resume](https://chnirt.github.io/chnirt/)** · [PDF](https://github.com/chnirt/chnirt/raw/master/docs/assets/Chin_Trinh_Resume.pdf) · [Word](https://github.com/chnirt/chnirt/raw/master/docs/assets/Chin_Trinh_Resume.docx)
@@ -11,7 +11,7 @@ Ho Chi Minh City, Vietnam
 
 ## Summary
 
-Senior Mobile and Web Developer with **7+ years in software development**, including **5+ years in fintech**. I’ve built mobile apps since 2019 and led React Native development for **Moorr**, an Australian personal finance and property investment app with **10,000+ monthly active users**. I integrated **payment solutions** across mobile (MoMo and VNPay) and web (Stripe).
+I have **7+ years in software development**, including **5+ years in fintech**, and have built mobile apps since 2019. I worked with an Australian team and led React Native development for **Moorr**, a personal finance and property investment app with **10,000+ monthly active users**. I integrated MoMo and VNPay on mobile and Stripe on the web.
 
 ---
 
@@ -79,4 +79,4 @@ Senior Mobile and Web Developer with **7+ years in software development**, inclu
 
 ## Languages
 
-Vietnamese (Native) · English (Conversational)
+Vietnamese (Native) · English (Conversational) — Used English for daily progress reports and occasional technical discussions with an Australian team.
